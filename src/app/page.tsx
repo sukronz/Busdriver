@@ -162,7 +162,7 @@ export default function Home() {
           <span className="text-white/70">listening live</span>
         </div>
 
-        <BusHornButton />
+
       </div>
 
       {/* TOP RIGHT HEADER - Playlist links */}
@@ -224,7 +224,8 @@ export default function Home() {
         {/* Vintage Highway Bus Driver Saloon Title Banner */}
         <h1 className="relative group cursor-pointer" onClick={handleTogglePlay}>
           <span className="block text-7xl sm:text-9xl font-black text-amber-400 drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)] noto-sans-devanagari-bus tracking-wide">
-            बस सेवा
+            बस
+            सेवा
           </span>
         </h1>
 

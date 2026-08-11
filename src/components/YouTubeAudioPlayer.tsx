@@ -70,13 +70,13 @@ export default function YouTubeAudioPlayer({
       if (!playerContainerRef.current || playerRef.current) return;
 
       playerRef.current = new window.YT.Player(playerContainerRef.current, {
-        height: "100%",
-        width: "100%",
+        height: "1",
+        width: "1",
         videoId: currentTrack.youtubeId,
         playerVars: {
           autoplay: isPlaying ? 1 : 0,
-          controls: 1,
-          disablekb: 0,
+          controls: 0,
+          disablekb: 1,
           fs: 0,
           modestbranding: 1,
           rel: 0,
@@ -179,13 +179,8 @@ export default function YouTubeAudioPlayer({
   }, [onTimeUpdate]);
 
   return (
-    <div className="fixed bottom-32 sm:bottom-36 right-4 sm:right-6 z-40 bg-neutral-900/90 backdrop-blur-xl p-2 rounded-2xl border border-white/20 shadow-2xl overflow-hidden max-w-[200px] w-full transition-all">
-      <div className="text-[10px] text-amber-300 font-semibold mb-1 px-1 flex justify-between items-center">
-        <span>Direct Video Playback</span>
-      </div>
-      <div className="rounded-lg overflow-hidden border border-white/10 bg-black aspect-video w-full h-[100px]">
-        <div ref={playerContainerRef} id="yt-player-element" className="w-full h-full" />
-      </div>
+    <div className="fixed top-0 left-0 w-px h-px opacity-[0.001] pointer-events-none">
+      <div ref={playerContainerRef} id="yt-player-element" />
     </div>
   );
 }
