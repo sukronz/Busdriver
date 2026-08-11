@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Track } from "@/data/playlist";
 
 interface YouTubeAudioPlayerProps {
@@ -34,88 +34,113 @@ export default function YouTubeAudioPlayer({
   const playerRef = useRef<any>(null);
   const playerContainerRef = useRef<HTMLDivElement>(null);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const [apiReady, setApiReady] = useState(false);
 
-  // Initialize YT API
+  // Load YouTube IFrame API script
   useEffect(() => {
-    let isMounted = true;
+    if (window.YT && window.YT.Player) {
+      setApiReady(true);
+      return;
+    }
 
-    const loadYT = () => {
+    // Register callback
+    const previousCallback = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      if (previousCallback) previousCallback();
+      setApiReady(true);
+    };
+
+    // Check if script already injected
+    if (!document.getElementById("yt-iframe-api-script")) {
+      const tag = document.createElement("script");
+      tag.id = "yt-iframe-api-script";
+      tag.src = "https://www.youtube.com/iframe_api";
+      const firstScriptTag = document.getElementsByTagName("script")[0];
+      if (firstScriptTag && firstScriptTag.parentNode) {
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+      } else {
+        document.head.appendChild(tag);
+      }
+    }
+
+    // Safety polling in case callback fails
+    const checkInterval = setInterval(() => {
       if (window.YT && window.YT.Player) {
-        initPlayer();
-        return;
+        setApiReady(true);
+        clearInterval(checkInterval);
       }
-
-      // Check if tag exists
-      const existingScript = document.getElementById("yt-iframe-api");
-      if (!existingScript) {
-        const tag = document.createElement("script");
-        tag.id = "yt-iframe-api";
-        tag.src = "https://www.youtube.com/iframe_api";
-        const firstScriptTag = document.getElementsByTagName("script")[0];
-        if (firstScriptTag && firstScriptTag.parentNode) {
-          firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-        } else {
-          document.head.appendChild(tag);
-        }
-      }
-
-      const prevReady = window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady = () => {
-        if (prevReady) prevReady();
-        if (isMounted) initPlayer();
-      };
-    };
-
-    const initPlayer = () => {
-      if (!playerContainerRef.current || playerRef.current) return;
-
-      playerRef.current = new window.YT.Player(playerContainerRef.current, {
-        height: "1",
-        width: "1",
-        videoId: currentTrack.youtubeId,
-        playerVars: {
-          autoplay: isPlaying ? 1 : 0,
-          controls: 0,
-          disablekb: 1,
-          fs: 0,
-          modestbranding: 1,
-          rel: 0,
-          playsinline: 1,
-        },
-        events: {
-          onReady: (event: any) => {
-            event.target.setVolume(isMuted ? 0 : volume);
-            if (isPlaying) {
-              event.target.playVideo();
-            }
-          },
-          onStateChange: (event: any) => {
-            if (event.data === 1) {
-              onPlayStateChange(true);
-            } else if (event.data === 2) {
-              onPlayStateChange(false);
-            } else if (event.data === 0) {
-              onTrackEnd();
-            }
-          },
-        },
-      });
-    };
-
-    loadYT();
+    }, 200);
 
     return () => {
-      isMounted = false;
-      if (intervalRef.current) clearInterval(intervalRef.current);
+      clearInterval(checkInterval);
     };
   }, []);
 
+  // Initialize YT.Player when API is ready and container exists
+  useEffect(() => {
+    if (!apiReady || !playerContainerRef.current || playerRef.current) return;
+
+    const origin = typeof window !== "undefined" ? window.location.origin : "";
+
+    playerRef.current = new window.YT.Player(playerContainerRef.current, {
+      height: "1",
+      width: "1",
+      videoId: currentTrack.youtubeId,
+      playerVars: {
+        autoplay: isPlaying ? 1 : 0,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        modestbranding: 1,
+        rel: 0,
+        playsinline: 1,
+        origin: origin,
+      },
+      events: {
+        onReady: (event: any) => {
+          event.target.setVolume(isMuted ? 0 : volume);
+          if (isPlaying) {
+            event.target.playVideo();
+          }
+        },
+        onStateChange: (event: any) => {
+          // YT.PlayerState: PLAYING = 1, PAUSED = 2, ENDED = 0
+          if (event.data === 1) {
+            onPlayStateChange(true);
+          } else if (event.data === 2) {
+            onPlayStateChange(false);
+          } else if (event.data === 0) {
+            onTrackEnd();
+          }
+        },
+      },
+    });
+
+    return () => {
+      if (playerRef.current && typeof playerRef.current.destroy === "function") {
+        try {
+          playerRef.current.destroy();
+        } catch (e) {
+          console.warn("Destroy player failed", e);
+        }
+        playerRef.current = null;
+      }
+    };
+  }, [apiReady]);
+
   // Update track when currentTrack changes
   useEffect(() => {
-    if (playerRef.current && playerRef.current.loadVideoById) {
-      playerRef.current.loadVideoById(currentTrack.youtubeId);
-      if (isPlaying) {
-        playerRef.current.playVideo();
+    if (playerRef.current && typeof playerRef.current.loadVideoById === "function") {
+      try {
+        playerRef.current.loadVideoById({
+          videoId: currentTrack.youtubeId,
+          startSeconds: 0,
+        });
+        if (isPlaying) {
+          playerRef.current.playVideo();
+        }
+      } catch (e) {
+        console.warn("loadVideoById failed", e);
       }
     }
   }, [currentTrack.youtubeId]);
@@ -130,7 +155,7 @@ export default function YouTubeAudioPlayer({
         playerRef.current.pauseVideo();
       }
     } catch (e) {
-      console.warn("YouTube player action failed", e);
+      console.warn("Play/pause sync failed", e);
     }
   }, [isPlaying]);
 
@@ -144,7 +169,7 @@ export default function YouTubeAudioPlayer({
         playerRef.current.setVolume(volume);
       }
     } catch (e) {
-      console.warn("Volume update failed", e);
+      console.warn("Volume sync failed", e);
     }
   }, [volume, isMuted]);
 
@@ -166,9 +191,11 @@ export default function YouTubeAudioPlayer({
         try {
           const current = playerRef.current.getCurrentTime() || 0;
           const dur = playerRef.current.getDuration() || 0;
-          onTimeUpdate(current, dur);
+          if (dur > 0) {
+            onTimeUpdate(current, dur);
+          }
         } catch (e) {
-          // Player not fully ready
+          // Ignore if player not fully ready
         }
       }
     }, 500);
