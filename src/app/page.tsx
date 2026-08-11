@@ -218,34 +218,24 @@ export default function Home() {
 
       {/* MAIN CENTER TITLE / HERO LOGO SECTION */}
       <div className="mt-[12vh] sm:mt-[15vh] flex flex-col items-center px-6 text-center z-10 max-w-xl">
-        <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 border border-amber-500/30 px-3.5 py-1 text-xs font-semibold text-amber-300 backdrop-blur-md mb-4 shadow-[0_0_15px_rgba(245,158,11,0.2)]">
-          <Radio className="h-3.5 w-3.5 text-amber-400 animate-pulse" />
-          <span>SUPERFAST EXPRESS • HIGHWAY RADIO</span>
-        </div>
+
+
 
         {/* Vintage Highway Bus Driver Saloon Title Banner */}
         <h1 className="relative group cursor-pointer" onClick={handleTogglePlay}>
-          <span className="block text-5xl sm:text-7xl font-black text-amber-400 drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)] noto-sans-devanagari-bus tracking-wide">
+          <span className="block text-7xl sm:text-9xl font-black text-amber-400 drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)] noto-sans-devanagari-bus tracking-wide">
             बस सेवा
           </span>
         </h1>
 
-        <p className="mt-3 text-xs sm:text-sm text-white/75 drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)] max-w-md font-medium leading-relaxed">
-          90s & 2000s High-Bass Bangers playing inside Haryana Roadways & Night Express Buses on Indian Highways.
-        </p>
 
-        {currentTrack.tag && (
-          <div className="mt-3 inline-block rounded-full bg-white/10 px-3 py-0.5 text-[11px] font-medium text-amber-200 backdrop-blur-md border border-white/15">
-            Now Playing Category: <span className="font-semibold text-amber-400">{currentTrack.tag}</span>
-          </div>
-        )}
       </div>
 
       {/* BOTTOM AUDIO PLAYER BAR (Saloon.wtf replica design) */}
       <div className="mb-[6vh] sm:mb-[8vh] flex w-full justify-center px-4 sm:px-6 z-20">
         <div className="w-full max-w-xl">
           <div className="group relative flex items-center gap-3 sm:gap-4 rounded-full p-2.5 sm:p-3 pr-4 sm:pr-5 bg-white/10 backdrop-blur-2xl backdrop-saturate-150 border border-white/20 shadow-[0_8px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.25)]">
-            
+
             {/* SPINNING VINYL RECORD THUMBNAIL */}
             <div
               onClick={() => setIsPlaylistOpen(true)}
@@ -253,9 +243,8 @@ export default function Home() {
               title="Click to view playlist"
             >
               <div
-                className={`h-full w-full overflow-hidden rounded-full shadow-lg ring-2 ring-white/20 transition-transform ${
-                  isPlaying ? "animate-[spin_8s_linear_infinite]" : ""
-                }`}
+                className={`h-full w-full overflow-hidden rounded-full shadow-lg ring-2 ring-white/20 transition-transform ${isPlaying ? "animate-[spin_8s_linear_infinite]" : ""
+                  }`}
                 style={{ animationPlayState: isPlaying ? "running" : "paused" }}
               >
                 <img
@@ -267,7 +256,7 @@ export default function Home() {
 
               {/* Vinyl center pin */}
               <div className="pointer-events-none absolute left-1/2 top-1/2 h-3.5 w-3.5 sm:h-4 sm:w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-950 ring-2 ring-white/40 shadow-inner" />
-              
+
               {/* Overlay hover cue */}
               <div className="absolute inset-0 rounded-full bg-black/40 opacity-0 group-hover/vinyl:opacity-100 flex items-center justify-center transition-opacity">
                 <ListMusic className="h-5 w-5 text-amber-300" />
@@ -420,6 +409,6 @@ export default function Home() {
           }
         }}
       />
-    </main>
+    </main >
   );
 }
