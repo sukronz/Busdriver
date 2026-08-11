@@ -129,17 +129,14 @@ export default function Home() {
   return (
     <main className="relative flex min-h-dvh flex-1 flex-col items-center justify-between overflow-hidden select-none font-sans text-white">
       {/* Background image container */}
-      <div className="hero-bg fixed inset-0 -z-10 bg-black bg-cover bg-center bg-no-repeat transition-all duration-700">
+      <div className="hero-bg fixed inset-0 -z-10 bg-black">
         <Image
           src="/bg.jpeg"
           alt="Bus Driver Background"
           fill
           priority
-          className="object-cover object-center filter brightness-[0.7] contrast-[1.05]"
+          className="object-cover object-center"
         />
-        {/* Dark moody gradient overlays matching saloon.wtf */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/90"></div>
-        <div className="pointer-events-none absolute inset-0 bg-radial from-transparent via-black/30 to-black/70"></div>
       </div>
 
       {/* Invisible YouTube audio stream */}
@@ -228,11 +225,8 @@ export default function Home() {
 
         {/* Vintage Highway Bus Driver Saloon Title Banner */}
         <h1 className="relative group cursor-pointer" onClick={handleTogglePlay}>
-          <span className="block text-4xl sm:text-6xl font-extrabold uppercase tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-amber-100 via-amber-300 to-amber-600 drop-shadow-[0_4px_24px_rgba(245,158,11,0.5)]">
-            BUS DRIVER
-          </span>
-          <span className="block text-2xl sm:text-4xl font-black tracking-widest text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)] -mt-1">
-            SALOON
+          <span className="block text-5xl sm:text-7xl font-black text-amber-400 drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)] noto-sans-devanagari-bus tracking-wide">
+            बस सेवा
           </span>
         </h1>
 
