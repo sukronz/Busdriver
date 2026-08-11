@@ -1,133 +1,57 @@
 export interface Track {
-  id: string;
+  id: string; // youtubeId
   title: string;
-  artist: string;
-  album: string;
-  youtubeId: string;
-  duration: string; // e.g. "4:15"
-  coverUrl: string;
-  tag?: string;
+  hindi: string;
+  film: string;
+  year: string;
 }
 
-export const BUS_DRIVER_PLAYLIST: Track[] = [
-  {
-    id: "1",
-    title: "Main Nikla Gaddi Leke",
-    artist: "Udit Narayan (Gadar)",
-    album: "Gadar: Ek Prem Katha",
-    youtubeId: "vD23SscHk-s",
-    duration: "5:26",
-    coverUrl: "https://img.youtube.com/vi/vD23SscHk-s/hqdefault.jpg",
-    tag: "HR Roadways Favorite"
+export interface Rotation {
+  label: string;
+  hindi: string;
+  tracks: Track[];
+}
+
+export const ROTATIONS_DATA: Record<string, Rotation> = {
+  'highway-raat': {
+    label: 'Highway Raat',
+    hindi: 'हाईवे रात',
+    tracks: [
+      { id: '18g-mVfxQIQ', title: 'Chitthi Aayi Hai', hindi: 'चिट्ठी आई है', film: 'Naam', year: '1986' },
+      { id: 'u0OKVB3Yp-U', title: 'Sandese Aate Hain', hindi: 'संदेसे आते हैं', film: 'Border', year: '1997' },
+      { id: 'FfVmmnv-JTg', title: 'Jab Koi Baat Bigad Jaye', hindi: 'जब कोई बात बिगड़ जाए', film: 'Jurm', year: '1990' },
+      { id: 'JS68-1RVTNY', title: 'Chaiyya Chaiyya', hindi: 'छैयाँ छैयाँ', film: 'Dil Se..', year: '1998' },
+      { id: 'DEU1phkgmbE', title: 'Tanha Tanha', hindi: 'तनहा तनहा', film: 'Rangeela', year: '1995' }
+    ]
   },
-  {
-    id: "2",
-    title: "Chaiyya Chaiyya",
-    artist: "Sukhwinder Singh, Sapna Awasthi",
-    album: "Dil Se..",
-    youtubeId: "PQmrmUSCx04",
-    duration: "6:54",
-    coverUrl: "https://img.youtube.com/vi/PQmrmUSCx04/hqdefault.jpg",
-    tag: "Roof Top Classic"
+  'saloon-classics': {
+    label: 'Saloon Classics',
+    hindi: 'सैलून क्लासिक्स',
+    tracks: [
+      { id: 'O-YPVpUpIh4', title: 'Pehla Nasha', hindi: 'पहला नशा', film: 'Jo Jeeta Wohi Sikandar', year: '1992' },
+      { id: 'Gc8dqXVjfgg', title: 'Tujhe Dekha To Ye Jaana Sanam', hindi: 'तुझे देखा तो ये जाना सनम', film: 'Dilwale Dulhania Le Jayenge', year: '1995' },
+      { id: 'eJF4DSekiKU', title: 'Kuch Kuch Hota Hai', hindi: 'कुछ कुछ होता है', film: 'Kuch Kuch Hota Hai', year: '1998' },
+      { id: 'arK4ybYfH4k', title: 'Ghar Se Nikalte Hi', hindi: 'घर से निकलते ही', film: 'Papa Kehte Hain', year: '1996' }
+    ]
   },
-  {
-    id: "3",
-    title: "Pardesi Pardesi",
-    artist: "Kumar Sanu, Alka Yagnik",
-    album: "Raja Hindustani",
-    youtubeId: "d0G-2-zU6_w",
-    duration: "7:31",
-    coverUrl: "https://img.youtube.com/vi/d0G-2-zU6_w/hqdefault.jpg",
-    tag: "Night Highway Special"
+  'dard-90s': {
+    label: '90s Dard',
+    hindi: 'नब्बे का दर्द',
+    tracks: [
+      { id: 'NIIxVqAFoJM', title: 'Sochenge Tumhe Pyar', hindi: 'सोचेंगे तुम्हें प्यार', film: 'Deewana', year: '1992' },
+      { id: 'H-1fYFze6Mg', title: 'Dekha Hai Pehli Baar', hindi: 'देखा है पहली बार', film: 'Saajan', year: '1991' },
+      { id: 'RlSRxyxFwXI', title: 'Aankhon Se Tune Ye Kya Keh Diya', hindi: 'आँखों से तूने ये क्या कह दिया', film: 'Ghulam', year: '1998' },
+      { id: 'ajJ-C7L5Bjs', title: 'Neend Churayee Meri', hindi: 'नींद चुराई मेरी', film: 'Ishq', year: '1997' }
+    ]
   },
-  {
-    id: "4",
-    title: "Tum To Thehre Pardesi",
-    artist: "Altaf Raja",
-    album: "Tum To Thehre Pardesi",
-    youtubeId: "yO0vU_n97mI",
-    duration: "7:45",
-    coverUrl: "https://img.youtube.com/vi/yO0vU_n97mI/hqdefault.jpg",
-    tag: "Ultimate Bus Anthem"
-  },
-  {
-    id: "5",
-    title: "Jhalak Dikhhla Ja",
-    artist: "Himesh Reshammiya",
-    album: "Aaksar",
-    youtubeId: "WwN_yNsy4f4",
-    duration: "5:12",
-    coverUrl: "https://img.youtube.com/vi/WwN_yNsy4f4/hqdefault.jpg",
-    tag: "High Bass Booster"
-  },
-  {
-    id: "6",
-    title: "Tunak Tunak Tun",
-    artist: "Daler Mehndi",
-    album: "Tunak Tunak Tun",
-    youtubeId: "vTIIMJ9tUc8",
-    duration: "4:12",
-    coverUrl: "https://img.youtube.com/vi/vTIIMJ9tUc8/hqdefault.jpg",
-    tag: "Express Speed Banger"
-  },
-  {
-    id: "7",
-    title: "Ek Sanam Chahiye Aashiqui Ke Liye",
-    artist: "Kumar Sanu",
-    album: "Aashiqui",
-    youtubeId: "5y4jVqCqGfA",
-    duration: "6:12",
-    coverUrl: "https://img.youtube.com/vi/5y4jVqCqGfA/hqdefault.jpg",
-    tag: "Retro 90s Vibe"
-  },
-  {
-    id: "8",
-    title: "Dhoom Machale",
-    artist: "Sunidhi Chauhan",
-    album: "Dhoom",
-    youtubeId: "3m0x-0j4VmA",
-    duration: "6:17",
-    coverUrl: "https://img.youtube.com/vi/3m0x-0j4VmA/hqdefault.jpg",
-    tag: "Fast Track"
-  },
-  {
-    id: "9",
-    title: "Subah Se Shaam Tak",
-    artist: "Udit Narayan, Sadhana Sargam",
-    album: "Mohra",
-    youtubeId: "77m6_u5_58g",
-    duration: "5:22",
-    coverUrl: "https://img.youtube.com/vi/77m6_u5_58g/hqdefault.jpg",
-    tag: "Driver's Selection"
-  },
-  {
-    id: "10",
-    title: "Dil Luteya",
-    artist: "Jazzy B, Apache Indian",
-    album: "Romeo",
-    youtubeId: "6zZ5lWzXyN4",
-    duration: "4:38",
-    coverUrl: "https://img.youtube.com/vi/6zZ5lWzXyN4/hqdefault.jpg",
-    tag: "Punjabi Bus Banger"
-  },
-  {
-    id: "11",
-    title: "O O Jaane Jaana",
-    artist: "Kamaal Khan",
-    album: "Pyaar Kiya To Darna Kya",
-    youtubeId: "2v-sE5-0Lh0",
-    duration: "5:45",
-    coverUrl: "https://img.youtube.com/vi/2v-sE5-0Lh0/hqdefault.jpg",
-    tag: "Classic Hit"
-  },
-  {
-    id: "12",
-    title: "Kala Chashma",
-    artist: "Amar Arshi, Badshah, Neha Kakkar",
-    album: "Baar Baar Dekho",
-    youtubeId: "k4yXQkG2s1E",
-    duration: "3:07",
-    coverUrl: "https://img.youtube.com/vi/k4yXQkG2s1E/hqdefault.jpg",
-    tag: "Party Express"
+  'shaadi-sunday': {
+    label: 'Shaadi & Sunday',
+    hindi: 'शादी और इतवार',
+    tracks: [
+      { id: 'a1tVvBxs4rk', title: 'Kabootar Ja Ja', hindi: 'कबूतर जा जा', film: 'Maine Pyar Kiya', year: '1989' },
+      { id: 'hR-0OtU6gxw', title: 'Mehndi Laga Ke Rakhna', hindi: 'मेहंदी लगा के रखना', film: 'Dilwale Dulhania Le Jayenge', year: '1995' },
+      { id: 'SnPbVSvdlko', title: 'Didi Tera Devar Deewana', hindi: 'दीदी तेरा देवर दीवाना', film: 'Hum Aapke Hain Koun..!', year: '1994' },
+      { id: 'wPEKdvkHyMo', title: 'Jumma Chumma De De', hindi: 'जुम्मा चुम्मा दे दे', film: 'Hum', year: '1991' }
+    ]
   }
-];
+};

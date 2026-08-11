@@ -85,7 +85,7 @@ export default function YouTubeAudioPlayer({
     playerRef.current = new window.YT.Player(playerContainerRef.current, {
       height: "1",
       width: "1",
-      videoId: currentTrack.youtubeId,
+      videoId: currentTrack.id,
       playerVars: {
         autoplay: isPlaying ? 1 : 0,
         controls: 0,
@@ -133,7 +133,7 @@ export default function YouTubeAudioPlayer({
     if (playerRef.current && typeof playerRef.current.loadVideoById === "function") {
       try {
         playerRef.current.loadVideoById({
-          videoId: currentTrack.youtubeId,
+          videoId: currentTrack.id,
           startSeconds: 0,
         });
         if (isPlaying) {
@@ -143,7 +143,7 @@ export default function YouTubeAudioPlayer({
         console.warn("loadVideoById failed", e);
       }
     }
-  }, [currentTrack.youtubeId]);
+  }, [currentTrack.id]);
 
   // Sync play/pause state
   useEffect(() => {
