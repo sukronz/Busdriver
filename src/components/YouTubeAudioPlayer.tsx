@@ -12,6 +12,7 @@ interface YouTubeAudioPlayerProps {
   onTimeUpdate: (currentTime: number, duration: number) => void;
   onTrackEnd: () => void;
   seekToTime?: number | null;
+  onSeekComplete?: () => void;
 }
 
 declare global {
@@ -30,6 +31,7 @@ export default function YouTubeAudioPlayer({
   onTimeUpdate,
   onTrackEnd,
   seekToTime,
+  onSeekComplete,
 }: YouTubeAudioPlayerProps) {
   const playerRef = useRef<any>(null);
   const playerContainerRef = useRef<HTMLDivElement>(null);
@@ -83,8 +85,8 @@ export default function YouTubeAudioPlayer({
     const origin = typeof window !== "undefined" ? window.location.origin : "";
 
     playerRef.current = new window.YT.Player(playerContainerRef.current, {
-      height: "1",
-      width: "1",
+      height: "200",
+      width: "300",
       videoId: currentTrack.id,
       playerVars: {
         autoplay: isPlaying ? 1 : 0,
@@ -130,17 +132,25 @@ export default function YouTubeAudioPlayer({
 
   // Update track when currentTrack changes
   useEffect(() => {
-    if (playerRef.current && typeof playerRef.current.loadVideoById === "function") {
+    if (playerRef.current) {
       try {
-        playerRef.current.loadVideoById({
-          videoId: currentTrack.id,
-          startSeconds: 0,
-        });
         if (isPlaying) {
-          playerRef.current.playVideo();
+          if (typeof playerRef.current.loadVideoById === "function") {
+            playerRef.current.loadVideoById({
+              videoId: currentTrack.id,
+              startSeconds: 0,
+            });
+          }
+        } else {
+          if (typeof playerRef.current.cueVideoById === "function") {
+            playerRef.current.cueVideoById({
+              videoId: currentTrack.id,
+              startSeconds: 0,
+            });
+          }
         }
       } catch (e) {
-        console.warn("loadVideoById failed", e);
+        console.warn("Change track failed", e);
       }
     }
   }, [currentTrack.id]);
@@ -178,11 +188,14 @@ export default function YouTubeAudioPlayer({
     if (seekToTime !== null && seekToTime !== undefined && playerRef.current && typeof playerRef.current.seekTo === "function") {
       try {
         playerRef.current.seekTo(seekToTime, true);
+        if (onSeekComplete) {
+          onSeekComplete();
+        }
       } catch (e) {
         console.warn("Seek failed", e);
       }
     }
-  }, [seekToTime]);
+  }, [seekToTime, onSeekComplete]);
 
   // Interval for updating progress bar time
   useEffect(() => {
@@ -206,7 +219,7 @@ export default function YouTubeAudioPlayer({
   }, [onTimeUpdate]);
 
   return (
-    <div className="fixed top-0 left-0 w-px h-px opacity-[0.001] pointer-events-none">
+    <div className="fixed -left-[9999px] top-0 w-[300px] h-[200px] pointer-events-none">
       <div ref={playerContainerRef} id="yt-player-element" />
     </div>
   );
