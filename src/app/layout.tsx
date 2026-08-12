@@ -27,6 +27,9 @@ export const metadata: Metadata = {
     title: "Bus Driver Saloon",
     description: "90s & 2000s High-Bass Bangers playing inside Indian Express Buses.",
   },
+  icons: {
+    icon: "/Wine Bottle Sticker in Orange Maroon Bold Style.png",
+  },
 };
 
 export default function RootLayout({

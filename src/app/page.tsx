@@ -129,6 +129,15 @@ export default function Home() {
 
         {/* Topbar */}
         <div className="topbar">
+          <div className="logo-wrap">
+            <Image
+              src="/Wine Bottle Sticker in Orange Maroon Bold Style.png"
+              alt="Bus Driver Saloon Logo"
+              width={40}
+              height={40}
+              className="web-logo"
+            />
+          </div>
           <div className="live">
             <span className="dot"></span>
             LIVE · <strong id="listenerCount">{listenerCount}</strong> on board
